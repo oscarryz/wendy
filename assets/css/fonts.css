@@ -1,4 +1,4 @@
-/* The title font. To change it, add its file to assets/fonts and edit this file, and --title-font and --title-weight in viewer.css. */
+/* The title font. To use another one in an album, see "Your own look" in the README. */
 @font-face {
   font-family: "Newsreader"; font-style: normal; font-weight: 700; font-display: swap;
   src: url(../fonts/Newsreader-bold-latin-ext.woff2) format("woff2");
