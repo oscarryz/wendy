@@ -55,8 +55,15 @@ To change how one album looks, add a `custom.css` next to its `index.html`. Upda
 
 - `src`: the program, exactly as it goes into every album.
 - `docs`: [why it works the way it does](docs/wendy.md).
+- `test`: checks that run in a real Chrome, on a made-up album.
 
 To try a change, copy what's in `src` into another folder and open `edit.html` there. That keeps test albums out of the project.
+
+To run the tests, you need Chrome and [Node](https://nodejs.org) 22.2 or newer. There is nothing else to install.
+
+```
+node --test "test/*.test.mjs"
+```
 
 To make `wendy.zip` for a release, use its tag in place of `v1.0.2`:
 

@@ -114,7 +114,7 @@ Wendy is about 1,300 lines of HTML, CSS and JavaScript, with no libraries and no
 ## Known limits
 
 - **Editing depends on Chrome and Edge.** This is the biggest risk. If they dropped `showDirectoryPicker`, albums would still open and `album.md` could still be changed by hand, but nothing would update `albums.js`.
-- **There are no automated tests in the project.**
+- **The tests don't cover everything.** They can't press Allow in Chrome's own question, so they use a stand-in for the folder. They don't try videos, or any browser other than Chrome.
 - **Safari and Firefox haven't been tried.** `index.html` has been tried in Chrome on a computer, and on one Android phone through a web address.
 - **HEIC photos,** the usual format on an iPhone, have to be saved as JPEG first.
 - **Photos have no descriptions** for people who use a screen reader.
