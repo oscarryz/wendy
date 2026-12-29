@@ -53,3 +53,9 @@ You can rearrange the pages by clicking the "All pages" button.
 Open "index.html" to view the album.
 
 Everything lives on your computer. To share it, zip the folder without "edit.html".
+
+---
+
+# GitHub
+
+Source Code: https://github.com/oscarryz/wendy/

@@ -7,6 +7,7 @@ window.ALBUMS = { "title": "Wendy", "albums": [
   {"title":"Repeat","body":["Add as many pages as you want. You can add a photo with a note, just a photo, or just a note.","The best memories are the ones that keep those little details around..."],"photos":[],"side":"center"},
   {"title":"","body":["\"I remember it was raining that day... but you still managed to get to our date\""],"photos":["img/max-beck-KuauDs_4I54-unsplash.jpg"],"side":"right"},
   {"title":"Edit","body":["To edit a page, double-click on it. To save, click one more time.","You can rearrange the pages by clicking the \"All pages\" button."],"photos":["img/Screenshot%202026-12-29%20at%2015.59.49.png","img/Screenshot%202026-12-29%20at%2015.59.35.png"],"side":"center"},
-  {"title":"View","body":["Open \"index.html\" to view the album.","Everything lives on your computer. To share it, zip the folder without \"edit.html\"."],"photos":["img/Screenshot%202026-12-29%20at%2016.32.37.png"],"side":"center"}
+  {"title":"View","body":["Open \"index.html\" to view the album.","Everything lives on your computer. To share it, zip the folder without \"edit.html\"."],"photos":["img/Screenshot%202026-12-29%20at%2016.32.37.png"],"side":"center"},
+  {"title":"GitHub","body":["Source Code: https://github.com/oscarryz/wendy/"],"photos":[],"side":"center"}
 ] }
 ] };
