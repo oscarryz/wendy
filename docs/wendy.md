@@ -64,7 +64,7 @@ When two goals pull in different directions, the simpler result wins.
 
 `index.html` only shows. `edit.html` shows and edits, and is left out when sharing.
 
-Both draw pages with `assets/js/viewer.js`, so an album looks the same in each. Where editing needs something different, `viewer.js` calls a small function from a list named `hooks`, and `assets/js/editor.js` replaces those functions with its own. Only `edit.html` loads `editor.js`, so the code that changes an album isn't even present while looking.
+Both draw pages with `src/assets/js/viewer.js`, so an album looks the same in each. Where editing needs something different, `viewer.js` calls a small function from a list named `hooks`, and `src/assets/js/editor.js` replaces those functions with its own. Only `edit.html` loads `editor.js`, so the code that changes an album isn't even present while looking.
 
 ### Text files, and a copy to show
 
@@ -118,4 +118,3 @@ Wendy is about 1,300 lines of HTML, CSS and JavaScript, with no libraries and no
 - **Safari and Firefox haven't been tried.** `index.html` has been tried in Chrome on a computer, and on one Android phone through a web address.
 - **HEIC photos,** the usual format on an iPhone, have to be saved as JPEG first.
 - **Photos have no descriptions** for people who use a screen reader.
-- **This `docs` folder looks like an album.** Opening `edit.html` inside the project itself shows an empty album called "docs". The released `wendy.zip` doesn't include it.

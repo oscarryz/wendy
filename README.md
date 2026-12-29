@@ -4,7 +4,7 @@ A photo album that lives in your computer.
 
 ## Start an album
 
-1. Copy `index.html`, `edit.html` and `assets` into an empty folder.
+1. [Download Wendy](https://github.com/oscarryz/wendy/releases/latest/download/wendy.zip) and unzip it. Give the folder any name you like.
 2. Open `edit.html` in Chrome, and choose that folder when it asks.
 3. Type a name for the first album and press Enter.
 
@@ -16,7 +16,7 @@ A photo album that lives in your computer.
 - **Add a page:** press **+**, or go to the next page from the last one.
 - **Add an album:** press **+** on the cover.
 - **Share:** zip the folder, without `edit.html`.
-- **Update:** copy `index.html`, `edit.html` and `assets` over the old ones. The photos, the pages and your `custom.css` are not touched.
+- **Update:** download Wendy again, and copy its `index.html`, `edit.html` and `assets` over the old ones. The photos, the pages and your `custom.css` are not touched.
 
 Changes are saved in the folder as you make them.
 
@@ -51,6 +51,19 @@ To change how one album looks, add a `custom.css` next to its `index.html`. Upda
 :root { --title-font: "My Font", Georgia, serif; --title-weight: 700; }
 ```
 
+## The project
+
+- `src`: the program, exactly as it goes into every album.
+- `docs`: [why it works the way it does](docs/wendy.md).
+
+To try a change, copy what's in `src` into another folder and open `edit.html` there. That keeps test albums out of the project.
+
+To make `wendy.zip` for a release, use its tag in place of `v1.0.2`:
+
+```
+git archive --format=zip --prefix=wendy/ --add-file=LICENSE -o ../wendy.zip v1.0.2:src
+```
+
 ## License
 
-The code is under the [MIT license](LICENSE). The fonts, Newsreader and Libre Baskerville, are under the SIL Open Font License; their licenses are in `assets/fonts`.
+The code is under the [MIT license](LICENSE). The fonts, Newsreader and Libre Baskerville, are under the SIL Open Font License; their licenses are in `src/assets/fonts`.
