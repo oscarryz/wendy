@@ -63,6 +63,24 @@ function markQuotes(body) {
   ps.forEach((p, i) => p.className = q[i] ? (q[i + 1] ? 'q more' : 'q') : '');
 }
 
+// Web addresses become links, and so does [words](https://…).
+const LINK = /\[([^[\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|https?:\/\/[^\s<>"“”«»]+/g;
+function withLinks(text, live) {
+  const out = [];
+  let from = 0;
+  for (const m of text.matchAll(LINK)) {
+    let [all, words, to] = m;
+    if (!to) {                                           // the full stop after an address isn't part of it
+      all = all.replace(/[.,;:!?…'’*\]]+$/, '');
+      if (!all.includes('(')) all = all.replace(/\).*$/, '');
+      words = to = all;
+    }
+    out.push(text.slice(from, m.index), live ? el('a', '', { href: to, textContent: words, target: '_blank', rel: 'noopener' }) : words);
+    from = m.index + all.length;
+  }
+  return [...out, text.slice(from)];
+}
+
 // live: the page itself, not a small copy. ask: also draw the empty title and text, showing 'title', 'body' or 'both'.
 function drawPage(p, { live = false, ask = null } = {}) {
   const stack = stacked(p), page = el('div', `page n${p.photos.length} ${stack ? 'stack' : p.side}`);
@@ -76,6 +94,7 @@ function drawPage(p, { live = false, ask = null } = {}) {
       return line;
     }));
     markQuotes(b);
+    if (!ask) for (const line of b.children) line.replaceChildren(...withLinks(line.textContent, live));   // while writing, the text stays as typed
   }
   const photos = p.photos.map((file, i) => {
     const m = VIDEO.test(file)
@@ -250,11 +269,12 @@ function drawSound() {
 $('.sound').onclick = () => { muted = !muted; muted ? audio.pause() : playMusic(); drawSound(); };
 
 /* ---------- controls ---------- */
+const mouse = matchMedia('(hover: hover)');              // on a phone, the last thing touched would count as hovered
 let sleep;
 function wake() {
   document.body.classList.remove('idle');
   clearTimeout(sleep);
-  sleep = setTimeout(() => { if (album && !$('.all') && !$('.ctl:hover')) document.body.classList.add('idle'); }, 2200);
+  sleep = setTimeout(() => { if (album && !$('.all') && !(mouse.matches && $('.ctl:hover'))) document.body.classList.add('idle'); }, 2200);
 }
 for (const ev of ['mousemove', 'mousedown', 'touchstart']) addEventListener(ev, wake, { passive: true });
 addEventListener('mousedown', e => { if (e.target.closest('.ctl')) e.preventDefault(); });   // no outline after a mouse click

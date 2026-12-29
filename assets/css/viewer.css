@@ -61,7 +61,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage, .cover { transition: opacity .45s ease; }
 .stage.away, .cover.away { opacity: 0; }
 .page {
-  width: 100vw; height: 100vh; overflow: auto; background: var(--paper);
+  width: 100vw; height: 100vh; height: 100dvh; overflow: auto;          /* dvh: without what a phone's address bar covers */
+  background: var(--paper);
   display: grid; align-items: center; justify-items: center;
   padding: 7vh var(--gap); gap: 5vh 5vw;
 }
@@ -72,8 +73,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .body { margin: 0 auto; max-width: 34em; width: 100%; overflow-wrap: anywhere; }
 .body p { margin: 0 0 1em; }
 .body p:last-child { margin-bottom: 0; }
+.body a { color: inherit; text-decoration: underline 1px var(--quiet); text-underline-offset: .25em; }
+.body a:hover { color: var(--strong); }
 .words { width: 100%; display: grid; gap: 1.6rem; }
-.photo { display: block; position: relative; min-width: 0; min-height: 0; }
+.photo { display: block; position: relative; min-width: 0; }      /* never squeezed over the words: a page that is too long scrolls */
 .photo img, .photo video { display: block; max-width: 100%; border-radius: 2px; }
 .photo img { cursor: zoom-in; }
 
@@ -98,7 +101,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stack { align-content: safe center; gap: 4vh 5vw; }
 .stack .title, .stack .body { grid-column: 1 / -1; }
 .stack .body { text-align: center; }
-.stack .photo { min-height: auto; }                      /* with a lot of text the page scrolls; a photo never covers the words */
 .stack img, .stack video { max-height: 80vh; }
 .stack.t img, .stack.t video { max-height: 66vh; }
 .stack.b img, .stack.b video { max-height: 70vh; }
@@ -155,7 +157,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- one photo, whole screen ---------- */
 .full { position: fixed; inset: 0; z-index: 20; background: #0c0c0c; display: grid; place-items: center; cursor: zoom-out; animation: soft .3s ease; }
-.full img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+.full img { width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; display: block; }
 @keyframes soft { from { opacity: 0; } }
 
 /* ---------- phone: same page, stacked ---------- */
@@ -168,7 +170,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .n1:not(.stack) .title { text-align: center; }
   .n2 .photo:nth-of-type(n) { justify-self: center; }
   .page.n1 img, .page.n1 video, .page.n2 img, .page.n2 video { max-height: 70vh; }
-  .prev, .next { display: none; }
+  .ctl { background: var(--paper) !important; }
+  /* no room at the sides: the arrows get a bar at the bottom. The page ends above it, so nothing slides under them. */
+  .stage { bottom: 64px; }
+  .stage .page { height: 100%; padding-bottom: 28px; }
+  .grid, .plus, .prev, .next { bottom: 8px; }
+  .prev, .next { top: auto; width: 56px; height: 48px; }
+  .prev { left: calc(50% - 60px); } .next { left: calc(50% + 4px); right: auto; }
+  .idle .prev, .idle .next, .idle .grid { opacity: 1 !important; }
   .names.many > * { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

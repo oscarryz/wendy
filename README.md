@@ -40,7 +40,7 @@ After changing `album.md` by hand, or adding a song or a folder, open `edit.html
 ![right](img/beach.jpg)
 ```
 
-`left` and `right` put the photo beside the words. `center` puts the title above it and the text below. Two photos on the same line sit side by side. A paragraph inside quotation marks is shown as a quote.
+`left` and `right` put the photo beside the words. `center` puts the title above it and the text below. Two photos on the same line sit side by side. A paragraph inside quotation marks is shown as a quote. Web addresses become links; to show other words, write `[our trip](https://example.com)`.
 
 ## License
 

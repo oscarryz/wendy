@@ -52,3 +52,5 @@
 .welcome p { margin: 0; max-width: 26em; text-wrap: balance; }
 .welcome button { padding: .8em 1.8em; border-radius: 99px; border: 1px solid var(--line); transition: background .3s, color .3s; }
 .welcome button:hover { background: var(--tint); color: var(--strong); }
+
+@media (max-width: 760px) { .whisper { bottom: 76px; } }   /* above the arrows */
