@@ -1,0 +1,183 @@
+@font-face {
+  font-family: "Libre Baskerville"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(../fonts/LibreBaskerville-italic-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Baskerville"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(../fonts/LibreBaskerville-italic-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fonts/LibreBaskerville-normal-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fonts/LibreBaskerville-normal-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: rgba(0, 0, 0, .75);
+  --strong: #000;
+  --quiet: rgba(0, 0, 0, .55);
+  --ghost: rgba(0, 0, 0, .22);
+  --tint: rgba(0, 0, 0, .045);
+  --line: #e4e4e4;
+  --desk: #f4f4f3;
+  --title-font: "Newsreader", Georgia, serif;
+  --title-weight: 700;
+  --title: 77px;
+  --text: 23px;
+  --gap: max(64px, 6vw);   /* page margin, and the width of the previous/next areas */
+}
+@media (prefers-color-scheme: dark) {   /* a soft dark, not pure black */
+  :root {
+    --paper: #0d1117;
+    --ink: #e6e9f0;
+    --strong: #fff;
+    --quiet: rgba(255, 255, 255, .6);
+    --ghost: rgba(255, 255, 255, .26);
+    --tint: rgba(255, 255, 255, .07);
+    --line: #393e4b;
+    --desk: #23262e;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); overflow: hidden;
+  font: 400 var(--text)/1.55 "Libre Baskerville", Georgia, serif;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--quiet); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- a page: one block of text, up to two photos ---------- */
+.stage { position: fixed; inset: 0; }
+.stage, .cover { transition: opacity .45s ease; }
+.stage.away, .cover.away { opacity: 0; }
+.page {
+  width: 100vw; height: 100vh; height: 100dvh; overflow: auto;          /* dvh: without what a phone's address bar covers */
+  background: var(--paper);
+  display: grid; align-items: center; justify-items: center;
+  padding: 7vh var(--gap); gap: 5vh 5vw;
+}
+.title {
+  font: var(--title-weight) var(--title)/1.1 var(--title-font);
+  margin: 0; text-align: center; text-wrap: balance; overflow-wrap: break-word;
+}
+.body { margin: 0 auto; max-width: 34em; width: 100%; overflow-wrap: anywhere; }
+.body p { margin: 0 0 1em; }
+.body p:last-child { margin-bottom: 0; }
+.body a { color: inherit; text-decoration: underline 1px var(--quiet); text-underline-offset: .25em; }
+.body a:hover { color: var(--strong); }
+.words { width: 100%; display: grid; gap: 1.6rem; }
+.photo { display: block; position: relative; min-width: 0; }      /* never squeezed over the words: a page that is too long scrolls */
+.photo img, .photo video { display: block; max-width: 100%; border-radius: 2px; }
+.photo img { cursor: zoom-in; }
+
+.n0 { grid-template-columns: 1fr; }
+.n1 { grid-template-columns: 1fr; }
+.n1 img, .n1 video { max-height: 86vh; }
+.n1:not(.has-words) img, .n1:not(.has-words) video { max-height: 82vh; }
+
+.n1.has-words { grid-template-columns: minmax(min-content, 5fr) minmax(0, 7fr); }
+.n1.has-words.left { grid-template-columns: minmax(0, 7fr) minmax(min-content, 5fr); }
+.n1.has-words.right { column-gap: 2.5vw; }
+.n1.has-words.right .words { padding-left: 5vw; }
+.n1.has-words .title { max-width: 50vw; }
+.n1.has-words.left .words { order: 2; }
+.n1:not(.stack) .title { text-align: left; }
+.n1:not(.stack) .body { margin: 0; }
+
+/* stack: title above the photos, text below them */
+.n2 { grid-template-columns: 1fr 1fr; }
+.n2 .photo:nth-of-type(1) { justify-self: end; }
+.n2 .photo:nth-of-type(2) { justify-self: start; }
+.stack { align-content: safe center; gap: 4vh 5vw; }
+.stack .title, .stack .body { grid-column: 1 / -1; }
+.stack .body { text-align: center; }
+.stack img, .stack video { max-height: 80vh; }
+.stack.t img, .stack.t video { max-height: 66vh; }
+.stack.b img, .stack.b video { max-height: 70vh; }
+.stack.t.b img, .stack.t.b video { max-height: 56vh; }
+
+/* a quote is any paragraph that opens and closes with quotation marks */
+.body p.q { font-style: italic; border-left: 3px solid var(--line); padding: 0 0 0 1em; text-align: left; }
+.stack .body p.q { width: fit-content; margin-inline: auto; }
+.body p.q.more { padding-bottom: 1em; margin-bottom: 0; }
+
+/* ---------- quiet controls ---------- */
+.ctl {
+  position: fixed; z-index: 5; min-width: 48px; height: 48px; display: grid; place-items: center;
+  color: var(--quiet); border-radius: 99px; transition: opacity .6s, background .3s, color .3s;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.ctl:hover { background: color-mix(in srgb, var(--paper) 95%, transparent); color: var(--strong); }
+.ctl svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.idle .ctl:not(:focus-visible) { opacity: 0; }
+.idle, .idle * { cursor: none; }
+.home { top: 20px; left: 20px; padding: 0 18px; font-size: 16px; }
+.sound { top: 20px; right: 20px; }
+.grid { bottom: 20px; left: 20px; }
+.plus { bottom: 20px; right: 20px; }
+.prev, .next { top: 88px; bottom: 88px; width: var(--gap); height: auto; border-radius: 0; background: none !important; }
+.prev { left: 0; } .next { right: var(--bar, 0px); }
+.prev svg, .next svg { transition: transform .3s; }
+.prev:hover svg { transform: translateX(-3px); } .next:hover svg { transform: translateX(3px); }
+
+[hidden] { display: none !important; }
+
+/* ---------- cover ---------- */
+.note { place-self: center; max-width: 30em; text-align: center; color: var(--quiet); }
+.cover { position: fixed; inset: 0; overflow: auto; display: grid; align-content: safe center; padding: 60px 5vw 100px; }
+.names {
+  display: grid; grid-auto-flow: column; justify-content: center;
+  grid-template-rows: repeat(var(--rows), var(--row)); grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+.names > * {
+  font: var(--title-weight) var(--title)/1.05 var(--title-font); text-align: center; min-width: 0;
+  display: grid; place-items: center; padding: 0 12px; transition: color .3s;
+}
+.names.many > * { font-size: 38px; }
+.names > button:hover { color: var(--strong); }
+
+/* ---------- all pages ---------- */
+.all { position: fixed; inset: 0; z-index: 10; background: var(--desk); overflow: auto; padding: 84px 40px 60px; }
+.all ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px; }
+.all li { position: relative; }
+.thumb { display: block; width: 100%; text-align: left; aspect-ratio: var(--ratio); overflow: hidden; background: var(--paper); border-radius: 3px; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); transition: box-shadow .3s; position: relative; }
+.thumb:hover { box-shadow: 0 6px 22px rgba(0, 0, 0, .16); }
+.thumb .page { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; overflow: hidden; }
+.now .thumb { outline: 2px solid var(--quiet); outline-offset: 4px; }
+
+/* ---------- one photo, whole screen ---------- */
+.full { position: fixed; inset: 0; z-index: 20; background: #0c0c0c; display: grid; place-items: center; cursor: zoom-out; animation: soft .3s ease; }
+.full img { width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; display: block; }
+@keyframes soft { from { opacity: 0; } }
+
+/* ---------- phone: same page, stacked ---------- */
+@media (max-width: 760px) {
+  :root { --title: 46px; --text: 19px; }
+  .page, .n1.has-words, .n1.has-words.left, .page.n2 { grid-template-columns: minmax(0, 1fr); align-content: safe center; padding: 76px 22px; gap: 28px; }
+  .page .words, .n1.has-words.left .words { order: 0; }
+  .n1.has-words.right .words { padding-left: 0; }
+  .n1.has-words .title { max-width: none; }
+  .n1:not(.stack) .title { text-align: center; }
+  .n2 .photo:nth-of-type(n) { justify-self: center; }
+  .page.n1 img, .page.n1 video, .page.n2 img, .page.n2 video { max-height: 70vh; }
+  .ctl { background: var(--paper) !important; }
+  /* no room at the sides: the arrows get a bar at the bottom. The page ends above it, so nothing slides under them. */
+  .stage { bottom: 64px; }
+  .stage .page { height: 100%; padding-bottom: 28px; }
+  .grid, .plus, .prev, .next { bottom: 8px; }
+  .prev, .next { top: auto; width: 56px; height: 48px; }
+  .prev { left: calc(50% - 60px); } .next { left: calc(50% + 4px); right: auto; }
+  .idle .prev, .idle .next, .idle .grid { opacity: 1 !important; }
+  .names.many > * { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

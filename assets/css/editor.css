@@ -1,0 +1,56 @@
+/* Only edit.html loads this. */
+[contenteditable] { outline: none; cursor: text; }
+
+/* ghosts: what an empty page whispers */
+.empty::before { content: attr(data-ghost); color: var(--ghost); pointer-events: none; }
+.body.empty p { display: none; }
+.body.empty.on p { display: block; }
+.body.empty { position: relative; min-height: 1.55em; }
+.title.empty, .names .new.empty { width: fit-content; justify-self: center; text-align: left; }
+.n1:not(.stack) .title.empty { justify-self: start; }
+.body.empty { width: 8.8em; text-align: left !important; white-space: nowrap; }
+.body.empty.on::before { position: absolute; left: 0; }
+.ghost-photo {
+  position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%);
+  color: var(--quiet); font-size: 17px; padding: .8em 1.4em; border-radius: 99px; transition: background .3s;
+}
+.ghost-photo:hover { background: var(--tint); }
+
+/* where a dragged photo will land */
+.zone { position: fixed; top: 0; bottom: 0; pointer-events: none; opacity: 0; background: var(--tint); transition: opacity .25s; }
+.zone.on { opacity: 1; }
+
+/* while writing, a photo can be taken off the page */
+.off { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--quiet); box-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
+.off:hover { color: var(--strong); }
+.off svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.writing .photo img { cursor: default; }
+
+/* rearranging: albums on the cover, pages in the overview */
+.thumb { cursor: grab; }
+.names > * { position: relative; }
+.names > .before::after, .names > .after::after { content: ""; position: absolute; left: 50%; width: min(70%, 220px); height: 3px; border-radius: 3px; background: var(--quiet); transform: translateX(-50%); }
+.names > .before::after { top: -2px; } .names > .after::after { bottom: -2px; }
+.names .new { white-space: nowrap; display: block; align-self: center; justify-self: center; }
+.dragging { opacity: .3; }
+.all li.before::before, .all li.after::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--quiet); }
+.all li.before::before { left: -15px; } .all li.after::after { right: -15px; }
+.drop { position: absolute; z-index: 2; top: 6px; right: 6px; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--quiet); display: grid; place-items: center; opacity: 0; transition: opacity .25s; }
+.all li:hover .drop, .drop:focus-visible { opacity: 1; }
+.drop:hover { color: var(--strong); }
+.drop svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+
+/* short messages at the bottom */
+.whisper { position: fixed; z-index: 30; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 16px; color: var(--quiet); background: color-mix(in srgb, var(--paper) 95%, transparent); border-radius: 99px; padding: 8px 20px; opacity: 0; pointer-events: none; transition: opacity .5s; }
+.whisper.on { opacity: 1; }
+.whisper.on button { pointer-events: auto; }
+.whisper button { text-decoration: underline; margin-left: .7em; color: var(--strong); }
+
+/* before editing starts */
+.welcome { position: fixed; inset: 0; z-index: 40; background: var(--paper); display: grid; place-content: center; justify-items: center; gap: 2.2rem; padding: 40px; text-align: center; }
+.welcome p { margin: 0; max-width: 26em; text-wrap: balance; }
+.welcome button { padding: .8em 1.8em; border-radius: 99px; border: 1px solid var(--line); transition: background .3s, color .3s; }
+.welcome button:hover { background: var(--tint); color: var(--strong); }
+
+@media (max-width: 760px) { .whisper { bottom: 76px; } }   /* above the arrows */
